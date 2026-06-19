@@ -39,8 +39,8 @@ Each week folder contains:
 
 | Wk | Topic | Assignment | Status |
 |----|-------|-----------|--------|
-| 1 | Image arithmetic & color geometry | Manual CLAHE (NumPy only) | In progress |
-| 2 | Spatial filtering & kernels | Noise suppression pipeline | Not started |
+| 1 | Image arithmetic & color geometry | Manual CLAHE (NumPy only) | Done |
+| 2 | Spatial filtering & kernels | Noise suppression pipeline | In progress |
 | 3 | Geometric invariance & warping | Document rectification | Not started |
 | 4 | Edge gradients & structure | Industrial feature extractor | Not started |
 | 5 | Segmentation & instance logic | Overlapping object counter (Watershed) | Not started |
