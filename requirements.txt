@@ -1,0 +1,12 @@
+# Phase 1 — Classical Computer Vision
+numpy
+opencv-python
+matplotlib
+
+# Phase 2 — Deep Learning (install when you reach Week 9)
+# torch
+# torchvision
+# timm
+# albumentations
+# ultralytics
+# wandb

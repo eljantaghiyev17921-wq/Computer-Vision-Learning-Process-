@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.ipynb_checkpoints/
+
+# Data & models (keep the repo light)
+data/
+datasets/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.weights
+
+# Outputs
+outputs/
+runs/
+wandb/
+*.log
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
