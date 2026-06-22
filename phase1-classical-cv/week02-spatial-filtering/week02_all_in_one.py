@@ -1,18 +1,6 @@
-"""
-Week 2 - Noise Suppression Pipeline (ALL IN ONE FILE)
-=====================================================
 
-Everything in one place so you can just click the Run button (or Ctrl+F5):
-  - noise generators (salt & pepper, gaussian)
-  - your from-scratch filters (convolve2d, gaussian, median)
-  - noise detector + denoise pipeline
-  - a main() that loads an image, corrupts it, cleans it, and shows the results
+#Week 2 - Noise Suppression Pipeline (ALL IN ONE FILE)
 
-HOW TO USE:
-  1. Put an image named "test.png" (or change IMAGE_NAME below) in THIS folder.
-  2. Click the Run button (top-right) or press Ctrl+F5.
-  3. Two windows pop up (salt & pepper, gaussian). Press any key to advance/close.
-"""
 
 from pathlib import Path
 
@@ -20,15 +8,13 @@ import cv2
 import numpy as np
 
 
-# ===========================================================================
-# CONFIG -- change the image file name here if needed
-# ===========================================================================
-IMAGE_NAME = "test.png"
+
+IMAGE_NAME = "test2.jpeg"
 
 
-# ===========================================================================
+
 # Noise generators (to create test data)
-# ===========================================================================
+
 def add_salt_pepper(image: np.ndarray, amount: float = 0.05) -> np.ndarray:
     out = image.copy()
     num = int(amount * image.size)
@@ -47,9 +33,7 @@ def add_gaussian(image: np.ndarray, mean: float = 0.0, sigma: float = 20.0) -> n
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
-# ===========================================================================
-# Your from-scratch filters
-# ===========================================================================
+#  filters
 def convolve2d(image: np.ndarray, kernel: np.ndarray) -> np.ndarray:
     image = image.astype(np.float64)
     k = kernel.shape[0]
@@ -106,9 +90,7 @@ def denoise(image: np.ndarray) -> np.ndarray:
     return gaussian_blur(image, size=5, sigma=1.0)
 
 
-# ===========================================================================
-# Main -- runs when you click the Run button
-# ===========================================================================
+# Main 
 def main() -> None:
     here = Path(__file__).parent
     image_path = here / IMAGE_NAME
