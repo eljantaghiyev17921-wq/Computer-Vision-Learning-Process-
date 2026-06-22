@@ -21,24 +21,33 @@ import numpy as np
 # Step 1: Convolution -- the engine of all spatial filtering
 # ---------------------------------------------------------------------------
 def convolve2d(image: np.ndarray, kernel: np.ndarray) -> np.ndarray:
-    """Convolve a 2-D grayscale image with a 2-D kernel.
+  # --- Setup ---
+    image = image.astype(np.float64)      # cast to float so multiply/sum can't overflow uint8
+    k = kernel.shape[0]                    # kernel side length (e.g. 3 for a 3x3)
+    half = k // 2                          # padding needed on each side (3//2 = 1)
+    h, w = image.shape                     # image height and width
 
-    Algorithm:
-      1. Pad the image so the kernel can be centered on edge/corner pixels.
-         Use half = kernel_size // 2 of padding on each side (np.pad, e.g.
-         mode="reflect" or "edge").
-      2. For each output pixel (i, j): take the kernel-sized window of the
-         padded image at that location, multiply elementwise by the kernel,
-         and sum -> output[i, j].
-      3. Clip to [0, 255] and return as uint8.
+    # --- Step 1: pad so the kernel fits at edges/corners ---
+    # "reflect" mirrors edge pixels outward, avoiding fake values at the border.
+    padded = np.pad(image, pad_width=half, mode="reflect")
 
-    Tips:
-      - Work in float (cast image to float64) to avoid overflow, clip at the end.
-      - A double for-loop is fine for your FIRST version (correctness first).
-      - Stretch: vectorize with np.lib.stride_tricks.sliding_window_view.
+    # --- Make the empty output (same size as the ORIGINAL image) ---
+    output = np.zeros_like(image)
 
-    Assume a square, odd-sized kernel (3x3, 5x5, ...).
-    """
+    # --- Step 2: slide the kernel over every pixel ---
+    for i in range(h):                     # loop over each output row
+        for j in range(w):                 # loop over each output column
+            # Grab the k x k window of the PADDED image whose top-left is (i, j).
+            # Because of padding, this window is always full, even at corners.
+            window = padded[i:i + k, j:j + k]
+
+            # Multiply the window by the kernel element-by-element, then sum.
+            # That single number is the convolution result for pixel (i, j).
+            output[i, j] = np.sum(window * kernel)
+
+    # --- Step 3: keep it a valid image ---
+    # Clip anything outside [0, 255], then cast back to uint8.
+    return np.clip(output, 0, 255).astype(np.uint8
     # TODO: implement
     raise NotImplementedError
 
