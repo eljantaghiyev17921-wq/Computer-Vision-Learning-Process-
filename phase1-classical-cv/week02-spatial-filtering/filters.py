@@ -47,7 +47,7 @@ def convolve2d(image: np.ndarray, kernel: np.ndarray) -> np.ndarray:
 
     # --- Step 3: keep it a valid image ---
     # Clip anything outside [0, 255], then cast back to uint8.
-    return np.clip(output, 0, 255).astype(np.uint8
+    return np.clip(output, 0, 255).astype(np.uint8)
     # TODO: implement
     raise NotImplementedError
 
@@ -56,25 +56,27 @@ def convolve2d(image: np.ndarray, kernel: np.ndarray) -> np.ndarray:
 # Step 2: Gaussian blur (linear filter -> good for Gaussian noise)
 # ---------------------------------------------------------------------------
 def gaussian_kernel(size: int, sigma: float) -> np.ndarray:
-    """Build a (size x size) 2-D Gaussian kernel that sums to 1.
+     # 1-D array of offsets centered on 0.
+    # For size=5 -> [-2, -1, 0, 1, 2];  for size=3 -> [-1, 0, 1]
+    ax = np.arange(size) - size // 2
 
-    For each offset (x, y) from the center, the weight is:
-        exp(-(x^2 + y^2) / (2 * sigma^2))
-    Then NORMALIZE: divide the whole kernel by its sum so the weights add to 1
-    (so the image's overall brightness is preserved).
+    # Turn the 1-D offsets into 2-D coordinate grids.
+    # xx holds the x-offset of every cell, yy holds the y-offset.
+    xx, yy = np.meshgrid(ax, ax)
 
-    Hint: build coordinate grids with np.arange / np.meshgrid centered on 0.
-    """
-    # TODO: implement
+    # Apply the Gaussian formula to every cell at once (vectorized).
+    kernel = np.exp(-(xx**2 + yy**2) / (2.0 * sigma**2))
+
+    # Normalize so all weights sum to 1 (preserves brightness).
+    kernel = kernel / kernel.sum()
+
+    return kernel
     raise NotImplementedError
 
 
 def gaussian_blur(image: np.ndarray, size: int = 5, sigma: float = 1.0) -> np.ndarray:
-    """Apply Gaussian blur by convolving the image with a Gaussian kernel.
-
-    Just combine gaussian_kernel + convolve2d. Compare to cv2.GaussianBlur.
-    """
-    # TODO: implement
+    kernel = gaussian_kernel(size, sigma)   # 1. build the bell-shaped weights
+    return convolve2d(image, kernel)
     raise NotImplementedError
 
 
